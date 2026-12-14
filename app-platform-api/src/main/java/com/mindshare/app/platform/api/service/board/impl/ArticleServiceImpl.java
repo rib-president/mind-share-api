@@ -13,7 +13,7 @@ import com.mindshare.domain.board.entity.Article;
 import com.mindshare.domain.system.entity.Category;
 import com.mindshare.domain.user.entity.User;
 import io.client.core.aop.annotation.DistributedLock;
-import io.client.core.dto.ArticleListRequestDto;
+import com.mindshare.app.platform.api.dto.board.ArticleListRequestDto;
 import io.client.core.dto.CreateResponseDto;
 import io.client.core.dto.ListItemResponseDto;
 import io.client.core.dto.SuccessResponseDto;
@@ -30,6 +30,8 @@ import org.springframework.transaction.annotation.Transactional;
 import java.math.BigInteger;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
+import java.util.stream.Collectors;
 
 @Service
 @Slf4j
@@ -223,6 +225,9 @@ public class ArticleServiceImpl implements ArticleService {
   }
 
   private List<ArticleListResponseDto> getListResponse(List<Article> articles) {
+    // 답글 수는 한 번에 조회 (article.getChildren()을 쓰면 글마다 답글 전체를 조회함)
+    Map<BigInteger, Long> childrenCounts = this.getChildrenCounts(articles);
+
     // response dto
     return articles.stream()
         .map(article -> ArticleListResponseDto.builder()
@@ -231,10 +236,23 @@ public class ArticleServiceImpl implements ArticleService {
             .authorName(article.getAuthorName())
             .title(article.getTitle())
             .viewCount(article.getViewCount())
-            .childrenCount(article.getChildren().size())
+            .childrenCount(childrenCounts.getOrDefault(article.getArticleId(), 0L).intValue())
             .createdDatetime(article.getCreatedDatetime())
             .updatedDatetime(article.getUpdatedDatetime())
             .build())
         .toList();
+  }
+
+  private Map<BigInteger, Long> getChildrenCounts(List<Article> articles) {
+    if (articles.isEmpty()) {
+      return Map.of();
+    }
+
+    List<BigInteger> articleIds = articles.stream()
+        .map(Article::getArticleId)
+        .toList();
+    return articleRepository.countChildrenByParentIds(articleIds).stream()
+        .collect(Collectors.toMap(ArticleRepository.ChildrenCount::getParentId,
+            ArticleRepository.ChildrenCount::getChildrenCount));
   }
 }
