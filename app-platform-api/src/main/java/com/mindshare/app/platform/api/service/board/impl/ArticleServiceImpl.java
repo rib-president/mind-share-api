@@ -13,7 +13,7 @@ import com.mindshare.domain.board.entity.Article;
 import com.mindshare.domain.system.entity.Category;
 import com.mindshare.domain.user.entity.User;
 import io.client.core.aop.annotation.DistributedLock;
-import io.client.core.dto.ArticleListRequestDto;
+import com.mindshare.app.platform.api.dto.board.ArticleListRequestDto;
 import io.client.core.dto.CreateResponseDto;
 import io.client.core.dto.ListItemResponseDto;
 import io.client.core.dto.SuccessResponseDto;

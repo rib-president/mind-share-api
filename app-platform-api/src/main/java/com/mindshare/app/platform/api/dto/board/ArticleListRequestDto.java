@@ -1,4 +1,4 @@
-package io.client.core.dto;
+package com.mindshare.app.platform.api.dto.board;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import io.system.core.utils.DateUtils;

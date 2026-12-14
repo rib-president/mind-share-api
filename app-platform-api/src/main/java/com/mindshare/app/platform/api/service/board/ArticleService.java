@@ -5,7 +5,7 @@ import com.mindshare.app.platform.api.dto.board.ArticleDetailResponseDto;
 import com.mindshare.app.platform.api.dto.board.ArticleListResponseDto;
 import com.mindshare.app.platform.api.dto.board.ArticleUpdateRequestDto;
 import com.mindshare.app.platform.api.securityUser.SecurityUser;
-import io.client.core.dto.ArticleListRequestDto;
+import com.mindshare.app.platform.api.dto.board.ArticleListRequestDto;
 import io.client.core.dto.CreateResponseDto;
 import io.client.core.dto.ListItemResponseDto;
 import io.client.core.dto.SuccessResponseDto;
